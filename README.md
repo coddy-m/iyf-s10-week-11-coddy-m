@@ -1,8 +1,8 @@
-# Week 11: CommunityHub API — Database Integration & Authentication
+## Week 11: CommunityHub API — Database Integration & Authentication
 
 ## Author
-- **Name:** Your Full Name
-- **GitHub:** [@MaisoriKitayama](https://github.com/MaisoriKitayama)
+- **Name:** Michelle Wanja
+- **GitHub:** [@coddy-m](https://github.com/coddy-m)
 - **Date:** April 27, 2026
 
 ## Project Description
@@ -58,45 +58,6 @@ npm install
 npm run dev
 ```
 
-## API Endpoints
-
-### Authentication
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/api/auth/register` | Register a new user | No |
-| POST | `/api/auth/login` | Login and receive JWT | No |
-| GET | `/api/auth/me` | Get current logged-in user | Yes |
-
-### Users
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/api/users/me` | Get current user profile | Yes |
-| PUT | `/api/users/me` | Update user profile | Yes |
-| GET | `/api/users/:id/posts` | Get all posts by a specific user | No |
-
-### Posts
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/api/posts` | Get all posts (paginated, sortable, searchable) | No |
-| GET | `/api/posts/:id` | Get a single post with comments | No |
-| POST | `/api/posts` | Create a new post | Yes |
-| PUT | `/api/posts/:id` | Update a post (owner or admin only) | Yes |
-| DELETE | `/api/posts/:id` | Delete a post (owner or admin only) | Yes |
-| POST | `/api/posts/:id/like` | Like a post | Yes |
-| DELETE | `/api/posts/:id/force` | Force delete any post (admin only) | Yes |
-
-### Comments
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/api/posts/:postId/comments` | Get comments for a post | No |
-| POST | `/api/posts/:postId/comments` | Add a comment to a post | Yes |
-| DELETE | `/api/posts/:postId/comments/:commentId` | Delete a comment (owner or admin only) | Yes |
-
-### Test Route
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/test` | Database connection health check |
-
 ## Lessons Learned
 - How to connect an Express app to MongoDB using Mongoose
 - How to design Mongoose schemas with validation rules, indexes, and virtual fields
@@ -111,12 +72,6 @@ npm run dev
 - **Empty/Corrupted package.json** — Accidentally created empty `package.json` files while setting up the daily challenges folder. Solved by regenerating all files via a zip archive and carefully extracting them.
 - **JWT Token Verification** — Had to ensure the `Authorization` header was correctly formatted as `Bearer <token>` and handle different error types (`JsonWebTokenError`, `TokenExpiredError`) gracefully.
 - **Authorization Logic** — Implementing the logic so users can only edit their own posts while admins can edit any post required careful comparison of `ObjectId` strings and proper error messaging.
-
-## Screenshots (optional)
-*Add screenshots of your API tests in Postman, terminal output, or MongoDB Atlas dashboard here.*
-
-## Live Demo (if deployed)
-*Add your deployed Render/Railway/Heroku URL here if applicable.*
 
 ---
 
