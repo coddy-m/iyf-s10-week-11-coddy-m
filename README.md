@@ -74,6 +74,3 @@ npm run dev
 - **Authorization Logic** — Implementing the logic so users can only edit their own posts while admins can edit any post required careful comparison of `ObjectId` strings and proper error messaging.
 
 ---
-
-## Repository Name
-`iyf-s10-week-11-MaisoriKitayama`
